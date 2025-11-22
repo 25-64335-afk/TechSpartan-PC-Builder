@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TechSpartan PC Builder</title>
+    <link rel="stylesheet" href="design.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-content">
+        <div class="logo-section">
+          <img src="batstatelogo.png" class="logo-img" alt="TechSpartan Logo" />
+          <span class="logo-text">TechSpartan</span>
+        </div>
+        <nav class="nav">
+          <a href="#builder">PC Builds</a>
+          <a href="#bottleneck">Bottleneck Calculator</a>
+          <a href="#examples">Examples</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="phone">+63 618 776 608</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-content">
+        <h1>TechSpartan PC Builder.</h1>
+        <p>Choose your PC wisely.</p>
+        <a href="#builder" class="btn-primary">Get Started</a>
+      </div>
+    </section>
+
+    <main class="main-content">
+      <section id="builder" class="section">
+        <h2 class="section-title">Build Your PC</h2>
+        <p class="section-subtitle">
+          Get personalized recommendations based on your needs and budget
+        </p>
+
+        <div class="build-form-container">
+          <form id="advisorForm" class="build-form">
+            <div class="form-group">
+              <label>Your Name (optional)</label>
+              <input type="text" id="username" placeholder="e.g. Kyla Andes" />
+            </div>
+
+            <div class="form-group">
+              <label>Primary Use</label>
+              <select id="useCase">
+                <option value="office">Everyday / Office</option>
+                <option value="content">Content Creation / Editing</option>
+                <option value="gaming">Gaming</option>
+                <option value="prosumer">High-end / Prosumer</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Budget (PHP)</label>
+              <input type="number" id="budget" min="5000" placeholder="50000" />
+            </div>
+
+            <button type="submit" class="btn-submit">Get Recommendation</button>
+          </form>
+
+          <div id="result" class="result-box hidden"></div>
+        </div>
+      </section>
+
+      <section id="bottleneck" class="section">
+        <h2 class="section-title">Bottleneck Calculator</h2>
+        <p class="section-subtitle">
+          Analyze your PC components to identify potential performance
+          bottlenecks
+        </p>
+
+        <div
+          style="
+            max-width: 600px;
+            margin: 0 auto 30px;
+            padding: 15px;
+            background: #f8f8f8;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: #666;
+          "
+        >
+          <strong style="color: #333">Understanding Your Results:</strong>
+          <ul style="margin: 10px 0 0 20px; padding: 0">
+            <li>
+              <strong style="color: #28a745">0-10%:</strong> Excellent balance,
+              optimal performance
+            </li>
+            <li>
+              <strong style="color: #ffc107">10-20%:</strong> Good balance,
+              minor bottleneck
+            </li>
+            <li>
+              <strong style="color: #ff9800">20-30%:</strong> Noticeable
+              bottleneck, upgrade recommended
+            </li>
+            <li>
+              <strong style="color: #dc3545">30%+:</strong> Significant
+              bottleneck, upgrade needed
+            </li>
+          </ul>
+        </div>
+
+        <div class="build-form-container">
+          <form id="bottleneckForm" class="build-form">
+            <div class="form-group">
+              <label>CPU</label>
+              <select id="cpu" required>
+                <option value="">Select CPU</option>
+                <optgroup label="Intel">
+                  <option value="Intel i9-13900K">Intel i9-13900K</option>
+                  <option value="Intel i9-12900K">Intel i9-12900K</option>
+                  <option value="Intel i7-13700K">Intel i7-13700K</option>
+                  <option value="Intel i7-12700K">Intel i7-12700K</option>
+                  <option value="Intel i7-11700K">Intel i7-11700K</option>
+                  <option value="Intel i5-13600K">Intel i5-13600K</option>
+                  <option value="Intel i5-12600K">Intel i5-12600K</option>
+                  <option value="Intel i5-12400">Intel i5-12400</option>
+                  <option value="Intel i5-11600K">Intel i5-11600K</option>
+                  <option value="Intel i3-12100">Intel i3-12100</option>
+                  <option value="Intel i3-10100">Intel i3-10100</option>
+                </optgroup>
+                <optgroup label="AMD">
+                  <option value="Ryzen 9 7950X">Ryzen 9 7950X</option>
+                  <option value="Ryzen 9 7900X">Ryzen 9 7900X</option>
+                  <option value="Ryzen 9 5900X">Ryzen 9 5900X</option>
+                  <option value="Ryzen 7 7800X3D">Ryzen 7 7800X3D</option>
+                  <option value="Ryzen 7 7700X">Ryzen 7 7700X</option>
+                  <option value="Ryzen 7 5800X">Ryzen 7 5800X</option>
+                  <option value="Ryzen 7 5700X">Ryzen 7 5700X</option>
+                  <option value="Ryzen 5 7600X">Ryzen 5 7600X</option>
+                  <option value="Ryzen 5 5600X">Ryzen 5 5600X</option>
+                  <option value="Ryzen 5 5600G">Ryzen 5 5600G</option>
+                  <option value="Ryzen 5 3600">Ryzen 5 3600</option>
+                  <option value="Ryzen 3 3200G">Ryzen 3 3200G</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>GPU</label>
+              <select id="gpu" required>
+                <option value="">Select GPU</option>
+                <optgroup label="NVIDIA">
+                  <option value="RTX 4090">RTX 4090</option>
+                  <option value="RTX 4080">RTX 4080</option>
+                  <option value="RTX 4070">RTX 4070</option>
+                  <option value="RTX 4060">RTX 4060</option>
+                  <option value="RTX 3090">RTX 3090</option>
+                  <option value="RTX 3080">RTX 3080</option>
+                  <option value="RTX 3070">RTX 3070</option>
+                  <option value="RTX 3060">RTX 3060</option>
+                  <option value="RTX 3050">RTX 3050</option>
+                  <option value="GTX 1660 Super">GTX 1660 Super</option>
+                  <option value="GTX 1660">GTX 1660</option>
+                  <option value="GTX 1650">GTX 1650</option>
+                </optgroup>
+                <optgroup label="AMD">
+                  <option value="RX 7900 XTX">RX 7900 XTX</option>
+                  <option value="RX 7900 XT">RX 7900 XT</option>
+                  <option value="RX 7800 XT">RX 7800 XT</option>
+                  <option value="RX 7700 XT">RX 7700 XT</option>
+                  <option value="RX 7600">RX 7600</option>
+                  <option value="RX 6900 XT">RX 6900 XT</option>
+                  <option value="RX 6800 XT">RX 6800 XT</option>
+                  <option value="RX 6700 XT">RX 6700 XT</option>
+                  <option value="RX 6600 XT">RX 6600 XT</option>
+                  <option value="RX 6600">RX 6600</option>
+                  <option value="RX 6500 XT">RX 6500 XT</option>
+                  <option value="RX 570">RX 570</option>
+                </optgroup>
+                <optgroup label="Integrated">
+                  <option value="Integrated Graphics">
+                    Integrated Graphics
+                  </option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Resolution</label>
+              <select id="resolution" required>
+                <option value="">Select Resolution</option>
+                <option value="720p">720p (1280x720)</option>
+                <option value="1080p">1080p (Full HD)</option>
+                <option value="1440p">1440p (2K)</option>
+                <option value="4k">4K (Ultra HD)</option>
+                <option value="8k">8K (7680x4320)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>RAM (GB)</label>
+              <select id="ram" required>
+                <option value="">Select RAM Capacity</option>
+                <option value="4">4GB</option>
+                <option value="8">8GB</option>
+                <option value="16">16GB</option>
+                <option value="32">32GB</option>
+                <option value="64">64GB</option>
+                <option value="128">128GB</option>
+              </select>
+            </div>
+
+            <div class="advanced-options-toggle">
+              <button type="button" id="advancedToggle" class="btn-advanced">
+                ⚙️ Show Advanced Options
+                <span class="toggle-icon">▼</span>
+              </button>
+            </div>
+
+            <div id="advancedOptions" class="advanced-options hidden">
+              <div class="form-group">
+                <label>Storage Type</label>
+                <select id="storage">
+                  <option value="">Select storage type (optional)</option>
+                  <option value="hdd">HDD (Hard Disk Drive)</option>
+                  <option value="sata-ssd">SATA SSD</option>
+                  <option value="nvme">NVMe SSD</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>PSU (Wattage)</label>
+                <select id="psu">
+                  <option value="">Select PSU Wattage (optional)</option>
+                  <option value="300">300W</option>
+                  <option value="400">400W</option>
+                  <option value="450">450W</option>
+                  <option value="500">500W</option>
+                  <option value="550">550W</option>
+                  <option value="600">600W</option>
+                  <option value="650">650W</option>
+                  <option value="700">700W</option>
+                  <option value="750">750W</option>
+                  <option value="800">800W</option>
+                  <option value="850">850W</option>
+                  <option value="1000">1000W</option>
+                  <option value="1200">1200W</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Motherboard</label>
+                <select id="motherboard">
+                  <option value="">Select Motherboard (optional)</option>
+                  <optgroup label="Intel (LGA 1700)">
+                    <option value="Z790">Z790</option>
+                    <option value="Z690">Z690</option>
+                    <option value="B760">B760</option>
+                    <option value="B660">B660</option>
+                    <option value="H770">H770</option>
+                    <option value="H670">H670</option>
+                  </optgroup>
+                  <optgroup label="Intel (LGA 1200)">
+                    <option value="Z590">Z590</option>
+                    <option value="B560">B560</option>
+                    <option value="H570">H570</option>
+                    <option value="H510">H510</option>
+                  </optgroup>
+                  <optgroup label="AMD (AM5)">
+                    <option value="X670E">X670E</option>
+                    <option value="X670">X670</option>
+                    <option value="B650E">B650E</option>
+                    <option value="B650">B650</option>
+                  </optgroup>
+                  <optgroup label="AMD (AM4)">
+                    <option value="X570">X570</option>
+                    <option value="B550">B550</option>
+                    <option value="B450">B450</option>
+                    <option value="A520">A520</option>
+                    <option value="A320">A320</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label>Primary Use</label>
+                <select id="primaryUse">
+                  <option value="">Select primary use (optional)</option>
+                  <option value="gaming">Gaming</option>
+                  <option value="school">School</option>
+                  <option value="general">General Use</option>
+                  <option value="programming">Programming</option>
+                  <option value="video-editing">Video Editing</option>
+                  <option value="gaming-streaming">Gaming + Streaming</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-submit">
+              Calculate Bottleneck
+            </button>
+          </form>
+
+          <div id="bottleneckResult" class="result-box hidden"></div>
+        </div>
+      </section>
+
+      <section id="examples" class="section">
+        <h2 class="section-title">Example PC Builds</h2>
+        <p class="section-subtitle">
+          Browse our recommended PC configurations for different use cases
+        </p>
+        <div id="exampleList"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img
+              src="batstatelogo.png"
+              class="footer-img"
+              alt="TechSpartan Logo"
+            />
+            <span class="footer-text">TechSpartan PC Builder</span>
+          </div>
+          <p>Custom PC builds designed for your needs.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <p>
+            <a href="mailto:techspartanpcbuilder@gmail.com"
+              >techspartanpcbuilder@gmail.com</a
+            >
+          </p>
+          <p><a href="tel:+639618776508">+63 618 776 608</a></p>
+          <p>
+            <a
+              href="https://www.facebook.com/share/1BR2gE3JjQ/?mibextid=wwXIfr"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Facebook Page</a
+            >
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2025 TechSpartan. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script src="cappucino.js"></script>
+  </body>
+</html>
